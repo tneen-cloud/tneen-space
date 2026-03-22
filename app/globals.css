@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts loaded via next/font in app/layout.tsx (smaller attack surface than remote CSS @import) */
+
+:root {
+  --bg-void: #050505;
+  --bg-surface: #0a0a0f;
+  --bg-glass: rgba(0, 240, 255, 0.04);
+  --cyan: #00F0FF;
+  --cyan-dim: #00b8cc;
+  --crimson: #FF0055;
+  --crimson-dim: #cc0044;
+  --text-primary: #e0f7ff;
+  --text-muted: #4a7a8a;
+  --border-glass: rgba(0, 240, 255, 0.12);
+  --border-crimson: rgba(255, 0, 85, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-dim);
+  border-radius: 2px;
+}
+
+/* ─── Neon Glow Utilities ───────────────────────── */
+.glow-cyan {
+  text-shadow: 0 0 8px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+}
+
+.glow-crimson {
+  text-shadow: 0 0 8px var(--crimson), 0 0 20px var(--crimson), 0 0 40px var(--crimson);
+}
+
+.glow-border-cyan {
+  box-shadow:
+    0 0 0 1px var(--border-glass),
+    0 0 20px rgba(0, 240, 255, 0.08),
+    inset 0 0 20px rgba(0, 240, 255, 0.02);
+}
+
+.glow-border-crimson {
+  box-shadow:
+    0 0 0 1px var(--border-crimson),
+    0 0 20px rgba(255, 0, 85, 0.08),
+    inset 0 0 20px rgba(255, 0, 85, 0.02);
+}
+
+.glow-btn-cyan {
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, 0.5),
+    0 0 15px rgba(0, 240, 255, 0.2),
+    0 0 30px rgba(0, 240, 255, 0.08);
+}
+
+.glow-btn-cyan:hover {
+  box-shadow:
+    0 0 0 1px var(--cyan),
+    0 0 25px rgba(0, 240, 255, 0.4),
+    0 0 60px rgba(0, 240, 255, 0.15);
+}
+
+/* ─── Glassmorphism Card ────────────────────────── */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  border-radius: 2px;
+}
+
+.glass-card-crimson {
+  background: rgba(255, 0, 85, 0.03);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--border-crimson);
+  border-radius: 2px;
+}
+
+/* ─── Scan Line Animation ───────────────────────── */
+@keyframes scanDown {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateY(2000%); opacity: 0; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.6) 30%,
+    var(--cyan) 50%,
+    rgba(0, 240, 255, 0.6) 70%,
+    transparent 100%
+  );
+  animation: scanDown 3s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.scan-line-crimson {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 0, 85, 0.6) 30%,
+    var(--crimson) 50%,
+    rgba(255, 0, 85, 0.6) 70%,
+    transparent 100%
+  );
+}
+
+/* ─── Terminal Cursor Blink ─────────────────────── */
+@keyframes termBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--cyan);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: termBlink 1s step-end infinite;
+}
+
+/* ─── Grid Background ───────────────────────────── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Noise Overlay ─────────────────────────────── */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── Pulse Ring ────────────────────────────────── */
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  70% { transform: scale(1.05); opacity: 0; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulseRing 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ─── Data Stream ───────────────────────────────── */
+@keyframes dataStream {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+.data-stream {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.05) 40%,
+    rgba(0, 240, 255, 0.08) 50%,
+    rgba(0, 240, 255, 0.05) 60%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: dataStream 4s linear infinite;
+}
+
+/* ─── Typography ────────────────────────────────── */
+.font-display { font-family: var(--font-orbitron), system-ui, sans-serif; }
+.font-mono    { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; }
+
+.text-cyan    { color: var(--cyan); }
+.text-crimson { color: var(--crimson); }
+.text-muted   { color: var(--text-muted); }
